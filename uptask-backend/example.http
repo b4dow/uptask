@@ -1,0 +1,75 @@
+### GET_PROJECTS
+
+@API_URL = http://localhost:4000/api/
+@PROJECT_ID = 69666443bfead14e86fb5915
+@TASK_ID = 6966696aee6ab43c1ea452ec
+
+
+### PROJECT - CREATE PROJECT
+
+POST {{API_URL}}projects HTTP/1.1
+
+{
+  "clientName": "Coursera",
+  "description": "Proyecto Ecommerce creado con NextJS y Supabase",
+  "projectName": "Ecommerce "
+}
+
+
+### PROJECT - LIST PROJECTS
+
+GET {{API_URL}}projects HTTP/1.1
+
+
+### PROJECT - SINGLE PROJECT
+
+GET {{API_URL}}projects/{{PROJECT_ID}} HTTP/1.1
+
+
+### PROJECT - DELETE PROJECT
+
+DELETE {{API_URL}}projects/{{PROJECT_ID}} HTTP/1.1
+
+
+### TASK - CREATE TASK
+
+POST {{API_URL}}projects/{{PROJECT_ID}}/tasks HTTP/1.1
+
+{
+  "description": "Crear el diseño del Homepage",
+  "name": "Elaborar diseños UI"
+}
+
+
+### TASK - LIST TASKS OF PROJECT
+
+GET {{API_URL}}projects/{{PROJECT_ID}}/tasks HTTP/1.1
+
+
+### TASK - TASK BY ID
+
+GET {{API_URL}}projects/{{PROJECT_ID}}/tasks/{{TASK_ID}} HTTP/1.1
+
+
+### TASK - UPDATED TASK
+
+PUT {{API_URL}}projects/{{PROJECT_ID}}/tasks/{{TASK_ID}} HTTP/1.1
+
+{
+  "description": "Crear el diseño para el home de la app ",
+  "name": "Elaborar diseño del HomePage "
+}
+
+
+### TASK - DELETE TASK
+
+DELETE {{API_URL}}projects/{{PROJECT_ID}}/tasks/{{TASK_ID}} HTTP/1.1
+
+
+### TASK - UPDATE STATUS
+
+POST {{API_URL}}projects/{{PROJECT_ID}}/tasks/{{TASK_ID}}/status HTTP/1.1
+
+{
+  "status": "inProgress"
+}
