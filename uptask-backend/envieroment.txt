@@ -1,0 +1,2 @@
+DATABASE_URL="mongodb+srv://hackc7360_db_user:u4iFSIdFIbcnGGhf@cluster0.xhue9yr.mongodb.net/"
+FRONTEND_URL="http://localhost:5173"
