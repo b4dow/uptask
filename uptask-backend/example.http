@@ -73,3 +73,8 @@ POST {{API_URL}}projects/{{PROJECT_ID}}/tasks/{{TASK_ID}}/status HTTP/1.1
 {
   "status": "inProgress"
 }
+
+
+### AUTH - GET AUTH
+
+GET {{API_URL}}auth HTTP/1.1

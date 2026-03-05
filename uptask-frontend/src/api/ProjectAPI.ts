@@ -6,7 +6,12 @@ import {
 } from "@/types/index";
 import { isAxiosError } from "axios";
 
-export const CreateProject = async (formData: ProjectFormData) => {
+interface ProjectAPI {
+  formData: ProjectFormData;
+  projectId: Project["_id"];
+}
+
+export const CreateProject = async (formData: Pick<ProjectAPI, "formData">) => {
   try {
     const { data } = await api.post("/projects", formData);
     return data;
@@ -31,9 +36,9 @@ export const getAllProjects = async () => {
   }
 };
 
-export const getProjectById = async (id: Project["_id"]) => {
+export const getProjectById = async (projectId: Project["_id"]) => {
   try {
-    const { data } = await api(`/projects/${id}`);
+    const { data } = await api(`/projects/${projectId}`);
     return data;
   } catch (error) {
     if (isAxiosError(error) && error.response) {
@@ -42,17 +47,12 @@ export const getProjectById = async (id: Project["_id"]) => {
   }
 };
 
-interface updateProjectType {
-  projectId: Project["_id"];
-  values: ProjectFormData;
-}
-
 export const updateProject = async ({
   projectId,
-  values,
-}: updateProjectType) => {
+  formData,
+}: Pick<ProjectAPI, "projectId" | "formData">) => {
   try {
-    const { data } = await api.put<string>(`/projects/${projectId}`, values);
+    const { data } = await api.put<string>(`/projects/${projectId}`, formData);
     return data;
   } catch (error) {
     if (isAxiosError(error) && error.response) {

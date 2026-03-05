@@ -5,6 +5,7 @@ import cors from "cors";
 import morgan from "morgan";
 import { corsConfig } from "./config/cors.ts";
 import projectRoute from "./routes/projectRoutes.ts";
+import authRoutes from "./routes/authRoutes.ts";
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use(express.json());
 
 //Routes
 
+app.use("/api/auth", authRoutes);
 app.use("/api/projects", projectRoute);
 
 export default app;

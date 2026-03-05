@@ -1,1 +1,2 @@
-export * from "./ProjectAPI"
+export * from "./ProjectAPI";
+export * from "./TaskAPI";
